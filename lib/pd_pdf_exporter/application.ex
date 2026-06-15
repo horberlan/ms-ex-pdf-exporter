@@ -8,6 +8,8 @@ defmodule PdPdfExporter.Application do
   @impl true
   def start(_type, _args) do
     children = [
+      # PromEx starts first so it captures init events from Phoenix and the BEAM.
+      PdPdfExporter.PromEx,
       PdPdfExporterWeb.Telemetry,
       {DNSCluster, query: Application.get_env(:pd_pdf_exporter, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: PdPdfExporter.PubSub},

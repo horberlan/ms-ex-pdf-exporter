@@ -69,6 +69,12 @@ Only `http`/`https` URLs are accepted (`file://`, `data:`, etc. are rejected).
 Cheap liveness probe returning `{"status": "ok"}`. Does not exercise Chrome, so
 it is safe to poll frequently from orchestrators.
 
+### `GET /metrics`
+
+Prometheus metrics (via [PromEx](https://hexdocs.pm/prom_ex)): BEAM, Phoenix,
+and PDF rendering metrics. Render metrics are tagged by `source` (`html`/`url`),
+e.g. `pd_pdf_exporter_chromic_pdf_print_to_pdf_duration_milliseconds`.
+
 ## Configuration
 
 Tunables live in `config/config.exs` and can be overridden per environment.

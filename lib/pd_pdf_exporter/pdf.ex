@@ -25,7 +25,7 @@ defmodule PdPdfExporter.Pdf do
     [content: html]
     |> Keyword.merge(options)
     |> ChromicPDF.Template.source_and_options()
-    |> ChromicPDF.print_to_pdf()
+    |> ChromicPDF.print_to_pdf(telemetry_metadata: %{source: "html"})
     |> decode_pdf()
   end
 
@@ -43,7 +43,7 @@ defmodule PdPdfExporter.Pdf do
   def render_url(url) when is_binary(url) do
     with {:ok, safe_url} <- validate_url(url) do
       {:url, safe_url}
-      |> ChromicPDF.print_to_pdf()
+      |> ChromicPDF.print_to_pdf(telemetry_metadata: %{source: "url"})
       |> decode_pdf()
     end
   end

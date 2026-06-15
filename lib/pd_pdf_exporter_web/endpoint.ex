@@ -33,6 +33,10 @@ defmodule PdPdfExporterWeb.Endpoint do
     plug Phoenix.CodeReloader
   end
 
+  # Exposes Prometheus metrics at GET /metrics. Placed before Plug.Telemetry
+  # so it can short-circuit before the request is counted as application traffic.
+  plug PromEx.Plug, prom_ex_module: PdPdfExporter.PromEx
+
   plug Plug.RequestId
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 

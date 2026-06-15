@@ -35,6 +35,20 @@ returns `{"status": "ok"}` without exercising Chrome — safe to poll frequently
 from Kubernetes/ECS/Render. A Mix release boots via `/app/bin/server`
 (`PHX_SERVER=true`); `SECRET_KEY_BASE` is required in `:prod`.
 
+## Observability (PromEx / Prometheus)
+Metrics are exposed at `GET /metrics` in Prometheus format via `PromEx.Plug`
+(mounted in the endpoint, before `Plug.Telemetry`). `PdPdfExporter.PromEx`
+(started first in the supervision tree, so it catches init events) loads the
+Application/Beam/Phoenix plugins plus a custom one:
+
+- `PdPdfExporter.PromEx.Plugins.ChromicPdf` turns ChromicPDF's
+  `[:chromic_pdf, :print_to_pdf, :start|:stop|:exception]` telemetry into render
+  duration/count/error metrics, tagged by `source` (`"html"` / `"url"`).
+- The `source` tag is supplied per render through the `:telemetry_metadata`
+  option in `PdPdfExporter.Pdf` — add metadata there to gain new tags.
+
+Grafana dashboards for the bundled plugins are listed in `dashboards/0`.
+
 ## Scaffolding the app
 Generate as an API-only Phoenix app (no front-end, no database):
 

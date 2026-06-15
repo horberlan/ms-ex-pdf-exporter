@@ -46,7 +46,8 @@ defmodule PdPdfExporter.MixProject do
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
       {:chromic_pdf, "~> 1.17"},
-      {:hammer, "~> 7.0"}
+      {:hammer, "~> 7.0"},
+      {:prom_ex, "~> 1.11"}
     ]
   end
 
