@@ -15,8 +15,25 @@ binary.
 ## Runtime prerequisites
 ChromicPDF shells out to a real browser, so the host (and any container image)
 **must** have Chrome/Chromium installed and on `PATH`. For PDF/A output,
-Ghostscript must also be installed. Document these in the Dockerfile/README when
-they are added.
+Ghostscript must also be installed. Text fonts (Latin/CJK/emoji) must be present
+or non-ASCII glyphs render as tofu (□).
+
+The release `Dockerfile` (generated via `mix phx.gen.release --docker`) installs
+all of this in the runner stage — `chromium`, `ghostscript`, the `fonts-noto-*`
+families, and `tini` (an init process to reap the child processes Chrome leaves
+behind). It sets `CHROME_NO_SANDBOX=true` because the container runs as the
+unprivileged `nobody` user.
+
+> **Container gotcha — `/dev/shm`:** headless Chrome can crash on large pages
+> when `/dev/shm` is small (Docker defaults to 64MB). Run with a larger
+> `--shm-size`, mount `/dev/shm`, or add `--disable-dev-shm-usage` to
+> ChromicPDF's `chrome_args`.
+
+## Deployment / health check
+`GET /up` is a cheap liveness probe (`PdPdfExporterWeb.HealthController`) that
+returns `{"status": "ok"}` without exercising Chrome — safe to poll frequently
+from Kubernetes/ECS/Render. A Mix release boots via `/app/bin/server`
+(`PHX_SERVER=true`); `SECRET_KEY_BASE` is required in `:prod`.
 
 ## Scaffolding the app
 Generate as an API-only Phoenix app (no front-end, no database):
