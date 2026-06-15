@@ -5,6 +5,12 @@ defmodule PdPdfExporterWeb.Router do
     plug :accepts, ["json"]
   end
 
+  scope "/", PdPdfExporterWeb do
+    pipe_through :api
+
+    get "/up", HealthController, :index
+  end
+
   scope "/api", PdPdfExporterWeb do
     pipe_through :api
 
